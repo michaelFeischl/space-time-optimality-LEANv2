@@ -1,6 +1,6 @@
-# Instance optimality of adaptive space–time Radau discretizations
+# Instance optimality of a space-time adaptive Radau method
 
-This Lean 4 library proves the planar case of **Theorem 3.1(ii)** in *Instance optimality of adaptive space–time Radau discretizations with tree coarsening*. For the heat equation, the adaptive algorithm terminates each phase with positive estimator, contracts the measured estimator, and attains the best estimator available to an admissible competing mesh up to a fixed factor in error and prism count. The proof uses three explicit mathematical hypotheses listed below. The public theorem is `SpaceTimeOptimality.Optimality.planeNVB_instanceOptimality_of_spatialEstimates`. [Lean statement and proof](SpaceTimeOptimality/Optimality/PlanarInstanceOptimalityOfSpatialEstimates.lean#L20)
+This Lean 4 library proves the planar case of **Theorem 3.1(ii)** in *Instance optimality of a space-time adaptive Radau method*. The proof uses three explicit mathematical hypotheses listed below. The public theorem is `SpaceTimeOptimality.Optimality.planeNVB_instanceOptimality_of_spatialEstimates`. [Lean statement and proof](SpaceTimeOptimality/Optimality/PlanarInstanceOptimalityOfSpatialEstimates.lean#L20)
 
 ## What the theorem guarantees
 
@@ -19,7 +19,7 @@ Here $\mathbb Q(Q_0)$ is the full class of admissible refinements of $Q_0$ in th
 
 ## Remaining trusted mathematical inputs
 
-The following three items appear as premises in the public Lean theorem. The initial mesh, admissibility, choice of uniform generation, and regularity of the data are the setup described above. Each premise below identifies a result one must supply to apply the theorem to that setup.
+The following three items appear as premises in the public Lean theorem and **have not been formalized**.  
 
 1. **Uniform spatial projector stability** (`_projectors`). Write $P_M$ for the spatial $L^2$-orthogonal projector onto the conforming degree-$p$ space in $H^1_0(\Omega)$ and put $h_M|_D=|D|^{1/2}$ on each triangle. A single constant bounds both $\|h_M^{-1}P_M v\|_{L^2}\le C_{\rm stb}\|h_M^{-1}v\|_{L^2}$ for $v\in L^2$ and $\|\nabla P_M v\|_{L^2}\le C_{\rm stb}\|\nabla v\|_{L^2}$ for $v\in H^1_0$. It must cover all projector meshes in the theorem, including the active and reduced meshes of competitors and the meshes used by the algorithm’s search and retained-path construction. This is precisely the assumption in §2 of the main manuscript, equation `model:projectors`, and in the Radau companion, equations `eqn:L2_weighted_stability` and `eqn:H1_stability` (lines 188–199). [Exact Lean mesh family](SpaceTimeOptimality/Optimality/Algorithm/PlaneNVBOperationGeneratedProjectorMesh.lean#L15)
 
