@@ -1,0 +1,16 @@
+module
+
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialTestPairingIntegral
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialDirectionalTestL2
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialScaledTestVectorL2
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialDirectionalValuePairingIntegral
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialDirectionalGradientPairingIntegral
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialSmoothGraphDirectionalInnerIBP
+
+public section
+
+open TopologicalSpace MeasureTheory
+
+namespace SpaceTimeOptimality.Optimality
+
+end SpaceTimeOptimality.Optimality

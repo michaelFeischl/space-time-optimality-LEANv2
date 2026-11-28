@@ -1,0 +1,34 @@
+module
+
+public import SpaceTimeOptimality.Optimality.Spatial.PlaneNVBFETimeAmbientPolynomial
+public import SpaceTimeOptimality.Optimality.Analytic.HeatPhysicalBoundedTemporalIndicatorValueCharacterization
+public import SpaceTimeOptimality.Optimality.Analytic.HeatModelLoadRefinementInternal
+
+/-! The squared temporal indicator of every actual slab finite-element trial,
+using its intrinsic degree and the same original load. -/
+
+@[expose] public section
+
+open Set MeasureTheory TopologicalSpace
+
+namespace SpaceTimeOptimality.Optimality
+
+/-- Evaluate the unique physical source indicator on the actual finite-element
+trial; the degree and refined-slab load certificates are derived internally. -/
+noncomputable def planeNVBFETimeIndicatorSqInternal
+    {Ω : Opens NVBPlane} {r : ℕ} {a : PlaneNVBInitialV2 (Ω : Set NVBPlane) r}
+    [Fact (Bornology.IsBounded (Ω : Set NVBPlane))] {T : {t : ℝ // 0<t}}
+    (I₀ I : TimePartition T) (j : ℕ)
+    (hI : I₀.IsEqualMSectionRefinement ⟨j+2,Nat.le_add_left 2 j⟩ I)
+    (M : Fin I.slabCount → PlaneNVBMeshV2 (Ω : Set NVBPlane) r a) (p : {q : ℕ // 1≤q})
+    (i : Fin I.slabCount)
+    (B : planeNVBSlabFETrialInternal I M p ⟨j+2,Nat.le_add_left 2 j⟩ i)
+    (f : Lp (SpatialL2 ⟨2,Nat.zero_lt_succ 1⟩ Ω) 2 (volume.restrict (Ioo 0 T.val)))
+    (hf : HeatModelLoadHasInitialH1 ⟨2,Nat.zero_lt_succ 1⟩ Ω T I₀ f) : NNReal :=
+  heatPhysicalSourceTemporalIndicatorSqInternal ⟨2,Nat.zero_lt_succ 1⟩ Ω I j i
+    ⟨planeNVBFETimeAmbientPolynomialInternal I j M p i B, by
+      intro m hm
+      change (planeNVBConformingFESubmoduleInternal p (M i)).subtype (B.val.coeff m) = 0
+      rw [B.property.1 m hm, map_zero]⟩ f (hf.of_refinement_internal hI)
+
+end SpaceTimeOptimality.Optimality

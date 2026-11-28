@@ -1,0 +1,13 @@
+module
+
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialH10ValueDomain
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialH10ValueSubmoduleDef
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialH10ValueSubmoduleCoe
+
+public section
+
+open TopologicalSpace MeasureTheory
+
+namespace SpaceTimeOptimality.Optimality
+
+end SpaceTimeOptimality.Optimality

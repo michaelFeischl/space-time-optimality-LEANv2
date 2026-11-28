@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+# Share the build lock with other local Lean projects when flock is available.
+if command -v flock >/dev/null 2>&1; then
+  lock_dir="$HOME/.cache/lean-autoformalization"
+  mkdir -p "$lock_dir"
+  if [[ ! -e "$lock_dir/build.lock" ]]; then touch "$lock_dir/build.lock"; fi
+  exec 9<"$lock_dir/build.lock"
+  flock 9
+fi
+lake build
+python3 scripts/check_axioms.py

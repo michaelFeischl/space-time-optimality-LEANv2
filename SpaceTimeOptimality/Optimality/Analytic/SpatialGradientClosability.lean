@@ -1,0 +1,14 @@
+module
+
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialGraphClosedSubmodule
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialTestFunctionIntegralMulFderiv
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialTestFunctionIntegralMulFderivRestrict
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+
+public section
+
+open TopologicalSpace MeasureTheory
+
+namespace SpaceTimeOptimality.Optimality
+
+end SpaceTimeOptimality.Optimality

@@ -1,0 +1,19 @@
+module
+
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialSmoothGraph
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialSmoothGraphClosure
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialLpInstances
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialTestFunctionAddCommGroupInstance
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialTestFunctionModuleInstance
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialSmoothGraphZero
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialSmoothGraphAdd
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialSmoothGraphSmul
+public import Mathlib.Topology.Algebra.Module.Basic
+
+public section
+
+open TopologicalSpace MeasureTheory
+
+namespace SpaceTimeOptimality.Optimality
+
+end SpaceTimeOptimality.Optimality

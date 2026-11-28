@@ -1,0 +1,15 @@
+module
+
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialVectorL2
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialL2NormedGroupInstance
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialL2NormedSpaceInstance
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialVectorL2NormedGroupInstance
+public import SpaceTimeOptimality.Optimality.Analytic.SpatialVectorL2NormedSpaceInstance
+
+public section
+
+open TopologicalSpace MeasureTheory
+
+namespace SpaceTimeOptimality.Optimality
+
+end SpaceTimeOptimality.Optimality
