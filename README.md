@@ -1,6 +1,6 @@
 # Instance optimality of a space-time adaptive Radau method
 
-This Lean 4 library proves the planar case of **Theorem 3.1(ii)** in *Instance optimality of a space-time adaptive Radau method*. The proof uses three explicit mathematical hypotheses listed below. The public theorem is `SpaceTimeOptimality.Optimality.planeNVB_instanceOptimality_of_spatialEstimates`. [Lean statement and proof](SpaceTimeOptimality/Optimality/PlanarInstanceOptimalityOfSpatialEstimates.lean#L20)
+This Lean 4 library proves the $n=2$ case of **Theorem 3.1** in *Instance optimality of a space-time adaptive Radau method*. The proof uses three explicit mathematical hypotheses listed below. The public theorem is `SpaceTimeOptimality.Optimality.planeNVB_instanceOptimality_of_spatialEstimates`. [Lean statement and proof](SpaceTimeOptimality/Optimality/PlanarInstanceOptimalityOfSpatialEstimates.lean#L20)
 
 ## What the theorem guarantees
 
